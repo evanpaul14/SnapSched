@@ -6,7 +6,13 @@ import MapKit
 
 @Generable
 struct CalendarEventDetails {
-    @Guide(description: "Short, human-readable event title, e.g. \"Summer Concert\" or \"Team Meeting\"")
+    @Guide(description: """
+        Short event title in title case, 2–5 words. Use the actual event name from the text. \
+        Do NOT include dates, times, or location in the title. \
+        Strip hosting/promotional language: "presents", "invites you to", "welcomes", "featuring", "hosted by". \
+        Strip voice meta-phrases: "add an event for", "remind me about", "create a reminder for", "schedule a". \
+        Examples: "Summer Concert", "Team Meeting", "Soccer Game", "Birthday Party", "Annual Gala".
+        """)
     var title: String
 
     @Guide(description: """

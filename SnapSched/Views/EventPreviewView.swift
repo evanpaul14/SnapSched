@@ -113,11 +113,6 @@ struct EventPreviewView: View {
                 selection: Binding(get: { end }, set: { event.endDate = $0 }),
                 displayedComponents: [.date, .hourAndMinute]
             )
-        } else {
-            Button("Add End Date") {
-                event.endDate = (event.startDate ?? Date()).addingTimeInterval(3600)
-            }
-            .foregroundStyle(.tint)
         }
     }
 
