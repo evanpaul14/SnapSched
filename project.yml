@@ -1,0 +1,128 @@
+name: SnapSched
+options:
+  bundleIdPrefix: com.snapsched
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  swiftVersion: "6.0"
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+
+packages: {}
+
+schemes:
+  SnapSched:
+    build:
+      targets:
+        SnapSched: all
+        SnapSchedShareExtension: [build]
+        SnapSchedTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - name: SnapSchedTests
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
+targets:
+
+  # ─────────────────────────────────────────
+  # Main App
+  # ─────────────────────────────────────────
+  SnapSched:
+    type: application
+    platform: iOS
+    bundleId: com.snapsched.app
+    deploymentTarget: "26.0"
+    sources:
+      - path: SnapSched
+      - path: SnapSchedShared
+    info:
+      path: SnapSched/Info.plist
+      properties:
+        CFBundleDisplayName: SnapSchedule
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSCalendarsFullAccessUsageDescription: SnapSchedule saves calendar events extracted from your images.
+        NSPhotoLibraryUsageDescription: SnapSchedule reads photos to extract event details.
+        CFBundleURLTypes:
+          - CFBundleURLSchemes:
+              - snapsched
+            CFBundleURLName: com.snapsched.app
+        UILaunchScreen: {}
+    entitlements:
+      path: SnapSched/SnapSched.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.snapsched.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapsched.app
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - sdk: Vision.framework
+      - sdk: VisionKit.framework
+      - sdk: EventKit.framework
+      - sdk: EventKitUI.framework
+      - sdk: PhotosUI.framework
+      - sdk: MapKit.framework
+
+  # ─────────────────────────────────────────
+  # Share Extension
+  # ─────────────────────────────────────────
+  SnapSchedShareExtension:
+    type: app-extension
+    platform: iOS
+    bundleId: com.snapsched.app.ShareExtension
+    deploymentTarget: "26.0"
+    sources:
+      - path: ShareExtension
+      - path: SnapSchedShared
+    info:
+      path: ShareExtension/Info.plist
+      properties:
+        CFBundleDisplayName: SnapSchedule
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        NSExtension:
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsImageWithMaxCount: 1
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionPointIdentifier: com.apple.share-services
+    entitlements:
+      path: ShareExtension/SnapSchedShareExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.snapsched.shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapsched.app.ShareExtension
+        CODE_SIGN_STYLE: Automatic
+
+  # ─────────────────────────────────────────
+  # Unit Tests
+  # ─────────────────────────────────────────
+  SnapSchedTests:
+    type: bundle.unit-test
+    platform: iOS
+    bundleId: com.snapsched.app.tests
+    deploymentTarget: "26.0"
+    sources:
+      - path: SnapSchedTests
+      - path: SnapSchedShared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.snapsched.app.tests
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - target: SnapSched
