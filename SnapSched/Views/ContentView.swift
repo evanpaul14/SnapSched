@@ -7,6 +7,7 @@ struct ContentView: View {
     @Environment(AppState.self) private var appState
     @State private var pickerItem: PhotosPickerItem?
     @State private var showScanner = false
+    @State private var showVoiceRecorder = false
     @State private var errorMessage: String?
     @State private var showError = false
 
@@ -45,6 +46,16 @@ struct ContentView: View {
                         .controlSize(.large)
                     }
 
+                    // Voice input — describe the event by speaking
+                    Button {
+                        showVoiceRecorder = true
+                    } label: {
+                        Label("Describe Event", systemImage: "mic")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+
                     // Photo library picker — best for screenshots / saved images
                     PhotosPicker(
                         selection: $pickerItem,
@@ -66,7 +77,7 @@ struct ContentView: View {
             .navigationDestination(for: NavDestination.self) { destination in
                 switch destination {
                 case .processing:
-                    ProcessingView()
+                    ProcessingView(source: appState.inputSource)
                 case .preview:
                     if let event = appState.extractedEvent {
                         EventPreviewView(event: event)
@@ -90,6 +101,15 @@ struct ContentView: View {
                     Task { await appState.process(image: image) }
                 }
                 .ignoresSafeArea()
+            }
+            .sheet(isPresented: $showVoiceRecorder) {
+                VoiceRecordingView(
+                    onTranscript: { text in
+                        showVoiceRecorder = false
+                        Task { await appState.process(text: text) }
+                    },
+                    onCancel: { showVoiceRecorder = false }
+                )
             }
         }
         .onChange(of: pickerItem) { _, item in

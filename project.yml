@@ -67,7 +67,9 @@ targets:
         CFBundleVersion: "1"
         NSCalendarsFullAccessUsageDescription: SnapSchedule saves calendar events extracted from your images.
         NSCameraUsageDescription: SnapSchedule uses the camera to scan flyers and posters for event details.
+        NSMicrophoneUsageDescription: SnapSchedule uses the microphone to let you describe events by voice.
         NSPhotoLibraryUsageDescription: SnapSchedule reads photos to extract event details.
+        NSSpeechRecognitionUsageDescription: SnapSchedule transcribes your voice so it can extract event details.
         CFBundleURLTypes:
           - CFBundleURLSchemes:
               - snapsched
@@ -91,6 +93,7 @@ targets:
       - sdk: EventKitUI.framework
       - sdk: PhotosUI.framework
       - sdk: MapKit.framework
+      - sdk: Speech.framework
 
   # ─────────────────────────────────────────
   # Share Extension

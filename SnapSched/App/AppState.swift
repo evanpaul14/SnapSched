@@ -22,6 +22,12 @@ enum ProcessingState {
     }
 }
 
+// MARK: - Input source
+
+enum InputSource {
+    case image, voice
+}
+
 // MARK: - App state
 
 @Observable
@@ -34,6 +40,7 @@ final class AppState {
     // Pipeline state
     var processingState: ProcessingState = .idle
     var extractedEvent: ExtractedEvent?
+    var inputSource: InputSource = .image
 
     // Services (actors — safe to hold here and await)
     let ocrService = OCRService()
@@ -43,6 +50,7 @@ final class AppState {
     // MARK: - Pipeline
 
     func process(image: UIImage) async {
+        inputSource = .image
         processingState = .processing
         navigationPath.append(NavDestination.processing)
 
@@ -62,6 +70,26 @@ final class AppState {
         } catch {
             processingState = .failed(error)
             navigationPath = NavigationPath() // pop back to root
+        }
+    }
+
+    func process(text: String) async {
+        inputSource = .voice
+        processingState = .processing
+        navigationPath.append(NavDestination.processing)
+
+        do {
+            guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
+                throw ProcessingError.noTextFound
+            }
+            let event = try await parserService.parseEvent(from: text)
+            extractedEvent = event
+            processingState = .done
+            navigationPath.removeLast()
+            navigationPath.append(NavDestination.preview)
+        } catch {
+            processingState = .failed(error)
+            navigationPath = NavigationPath()
         }
     }
 

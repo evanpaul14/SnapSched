@@ -35,8 +35,12 @@
 	<string>SnapSchedule saves calendar events extracted from your images.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>SnapSchedule uses the camera to scan flyers and posters for event details.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>SnapSchedule uses the microphone to let you describe events by voice.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>SnapSchedule reads photos to extract event details.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>SnapSchedule transcribes your voice so it can extract event details.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 </dict>

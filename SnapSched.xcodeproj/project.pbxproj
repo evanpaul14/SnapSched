@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		035EB2F1A94DF0FB777F8AB6 /* VoiceRecordingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39CC183195788C2AAA49D5D4 /* VoiceRecordingView.swift */; };
 		0CD21C246BEC89E0FFA1138E /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D517C9587357FFC07351EF83 /* MapKit.framework */; };
 		0EA0C6061BEEA184D11DAB3B /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F812E3BAADC89D383CDE405 /* ShareViewController.swift */; };
 		12A25BAD9A55CEF005CC70AD /* Vision.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = F6F7F933645780EEAC2063F0 /* Vision.framework */; };
@@ -22,9 +23,11 @@
 		A51C969197C1765A9593301B /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8485277ACC5D2B7CE75CB80 /* SharedModels.swift */; };
 		AADBFE1E51855AE5BD0B7A57 /* EventKitUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0DAC22B7FE59756B243DCF63 /* EventKitUI.framework */; };
 		B82639CA58479506CA886528 /* SharedModelsTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 632EDEDBAE730F486E115DBD /* SharedModelsTests.swift */; };
+		BCEFCFEF725A5BA9FE534D6D /* Speech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5F9EB6927AF8C8A4CC143ECE /* Speech.framework */; };
 		CD560221825D13280B65F47C /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D497CA12D61550AC87E0BF4 /* AppState.swift */; };
 		D4C413063DD0AD870B4594EA /* SnapSchedShareExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 88B97F9CFD98D677F0CA4136 /* SnapSchedShareExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		D64C040FF3CEA0078F15261D /* EventKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7A09B7CD7D0193877092EFA6 /* EventKit.framework */; };
+		DB60657FFE3BBD564B1A31EC /* VoiceInputService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 91629D1AFF43A8F6A27FA010 /* VoiceInputService.swift */; };
 		E1F48AF0DF67350D10E4BA50 /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8485277ACC5D2B7CE75CB80 /* SharedModels.swift */; };
 		E7FD69F13079604168371A57 /* CalendarService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1F83B3969F6DAE54BBEDE1 /* CalendarService.swift */; };
 		F11D02C50B7487837221BA4E /* SharedModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8485277ACC5D2B7CE75CB80 /* SharedModels.swift */; };
@@ -70,14 +73,17 @@
 		2E1F83B3969F6DAE54BBEDE1 /* CalendarService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarService.swift; sourceTree = "<group>"; };
 		2F812E3BAADC89D383CDE405 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
 		38E0CED7A3465AADB2F7A67A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		39CC183195788C2AAA49D5D4 /* VoiceRecordingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecordingView.swift; sourceTree = "<group>"; };
 		547320080778BC9D259A022E /* SnapSchedTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SnapSchedTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5F9EB6927AF8C8A4CC143ECE /* Speech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Speech.framework; path = System/Library/Frameworks/Speech.framework; sourceTree = SDKROOT; };
 		632EDEDBAE730F486E115DBD /* SharedModelsTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedModelsTests.swift; sourceTree = "<group>"; };
 		69AF5D180845059D1BB2F551 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
-		74EFE2DCE25A1A432202A924 /* SnapSched.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnapSched.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		74EFE2DCE25A1A432202A924 /* SnapSched.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SnapSched.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7A09B7CD7D0193877092EFA6 /* EventKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = EventKit.framework; path = System/Library/Frameworks/EventKit.framework; sourceTree = SDKROOT; };
 		7F0879995C107DDC9F86E383 /* OCRService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OCRService.swift; sourceTree = "<group>"; };
-		88B97F9CFD98D677F0CA4136 /* SnapSchedShareExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = SnapSchedShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		88B97F9CFD98D677F0CA4136 /* SnapSchedShareExtension.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = SnapSchedShareExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8C01E643766083B7591B3AA6 /* EventParserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventParserService.swift; sourceTree = "<group>"; };
+		91629D1AFF43A8F6A27FA010 /* VoiceInputService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceInputService.swift; sourceTree = "<group>"; };
 		A39A04C49B8C8C9B492E48F9 /* ProcessingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingView.swift; sourceTree = "<group>"; };
 		A8485277ACC5D2B7CE75CB80 /* SharedModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedModels.swift; sourceTree = "<group>"; };
 		BA0EC8A1D392C98BF2F3FBA8 /* CalendarServiceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarServiceTests.swift; sourceTree = "<group>"; };
@@ -102,6 +108,7 @@
 				AADBFE1E51855AE5BD0B7A57 /* EventKitUI.framework in Frameworks */,
 				445AC05373CE7FCDBF0CA764 /* PhotosUI.framework in Frameworks */,
 				0CD21C246BEC89E0FFA1138E /* MapKit.framework in Frameworks */,
+				BCEFCFEF725A5BA9FE534D6D /* Speech.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -127,6 +134,7 @@
 				8C01E643766083B7591B3AA6 /* EventParserService.swift */,
 				69AF5D180845059D1BB2F551 /* LocationService.swift */,
 				7F0879995C107DDC9F86E383 /* OCRService.swift */,
+				91629D1AFF43A8F6A27FA010 /* VoiceInputService.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -173,6 +181,7 @@
 				F52E0D6A6F3C7186F7165470 /* ContentView.swift */,
 				D0D0AEC969D04F30DEA742CA /* EventPreviewView.swift */,
 				A39A04C49B8C8C9B492E48F9 /* ProcessingView.swift */,
+				39CC183195788C2AAA49D5D4 /* VoiceRecordingView.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -184,6 +193,7 @@
 				0DAC22B7FE59756B243DCF63 /* EventKitUI.framework */,
 				D517C9587357FFC07351EF83 /* MapKit.framework */,
 				04E6D669BB28AC18D74C7471 /* PhotosUI.framework */,
+				5F9EB6927AF8C8A4CC143ECE /* Speech.framework */,
 				F6F7F933645780EEAC2063F0 /* Vision.framework */,
 				BD355F541D3E6E0E7E58FC41 /* VisionKit.framework */,
 			);
@@ -345,6 +355,8 @@
 				F31FEB54D5FBC91B0AE258D0 /* ProcessingView.swift in Sources */,
 				A51C969197C1765A9593301B /* SharedModels.swift in Sources */,
 				85710DA1D1D49A58CED563F7 /* SnapSchedApp.swift in Sources */,
+				DB60657FFE3BBD564B1A31EC /* VoiceInputService.swift in Sources */,
+				035EB2F1A94DF0FB777F8AB6 /* VoiceRecordingView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -369,7 +381,6 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/SnapSchedShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = FCHA3XKJV9;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -545,7 +556,6 @@
 				CODE_SIGN_ENTITLEMENTS = SnapSched/SnapSched.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = FCHA3XKJV9;
 				INFOPLIST_FILE = SnapSched/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -565,7 +575,6 @@
 				CODE_SIGN_ENTITLEMENTS = SnapSched/SnapSched.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = FCHA3XKJV9;
 				INFOPLIST_FILE = SnapSched/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -583,7 +592,6 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = ShareExtension/SnapSchedShareExtension.entitlements;
 				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_TEAM = FCHA3XKJV9;
 				INFOPLIST_FILE = ShareExtension/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (

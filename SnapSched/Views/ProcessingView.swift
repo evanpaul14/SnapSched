@@ -2,8 +2,16 @@ import SwiftUI
 
 struct ProcessingView: View {
 
-    @State private var stepText = "Reading image…"
-    private let steps = ["Reading image…", "Extracting text…", "Parsing event details…"]
+    let source: InputSource
+
+    @State private var stepText = ""
+
+    private var steps: [String] {
+        switch source {
+        case .image: ["Reading image…", "Extracting text…", "Parsing event details…"]
+        case .voice: ["Processing speech…", "Parsing event details…"]
+        }
+    }
 
     var body: some View {
         VStack(spacing: 28) {
@@ -31,7 +39,7 @@ struct ProcessingView: View {
         .navigationTitle("Processing")
         .navigationBarBackButtonHidden(true)
         .task {
-            // Cycle through step labels to show progress to the user.
+            stepText = steps[0]
             for step in steps.dropFirst() {
                 try? await Task.sleep(for: .seconds(1.2))
                 stepText = step
