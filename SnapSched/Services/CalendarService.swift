@@ -25,6 +25,17 @@ final class CalendarService {
         event.endDate = extracted.endDate ?? start.addingTimeInterval(3600)
         event.calendar = store.defaultCalendarForNewEvents
 
+        if let freq = extracted.recurrenceFrequency {
+            let ekFreq: EKRecurrenceFrequency
+            switch freq.lowercased() {
+            case "daily":   ekFreq = .daily
+            case "monthly": ekFreq = .monthly
+            case "yearly":  ekFreq = .yearly
+            default:        ekFreq = .weekly
+            }
+            event.addRecurrenceRule(EKRecurrenceRule(recurrenceWith: ekFreq, interval: 1, end: nil))
+        }
+
         if let lat = extracted.locationLatitude,
            let lon = extracted.locationLongitude {
             // Structured location — Calendar shows map, travel time, directions.

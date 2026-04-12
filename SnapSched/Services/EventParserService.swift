@@ -46,6 +46,14 @@ struct CalendarEventDetails {
 
     @Guide(description: "Any additional notes: organiser, ticket info, dress code, etc. Nil if nothing extra.")
     var notes: String?
+
+    @Guide(description: """
+        Recurrence frequency if the event repeats. Must be exactly one of: "daily", "weekly", "monthly", "yearly". \
+        Nil if the event does not repeat or recurrence is unclear. \
+        Examples: "every Tuesday" → "weekly", "monthly meeting" → "monthly", "annual gala" → "yearly", \
+        "daily standup" → "daily". A one-time event → nil.
+        """)
+    var recurrenceFrequency: String?
 }
 
 // MARK: - Service
@@ -115,6 +123,11 @@ actor EventParserService {
         - Separate place name (locationName) from street address (locationAddress).
         - If only a place name appears with no street address, set locationAddress to nil.
 
+        Recurrence rules:
+        - Set recurrenceFrequency to "daily", "weekly", "monthly", or "yearly" only when the text
+          explicitly signals repetition (e.g. "every Tuesday", "weekly", "monthly meeting", "annual").
+        - Leave nil for one-time events.
+
         - If a field is absent, return nil.
 
         Text:
@@ -144,6 +157,7 @@ actor EventParserService {
             locationLatitude: lat,
             locationLongitude: lon,
             notes: clean(details.notes),
+            recurrenceFrequency: clean(details.recurrenceFrequency),
             rawOCRText: ocrText
         )
     }

@@ -24,6 +24,7 @@ struct EventPreviewView: View {
 
                 startDateRow
                 endDateRow
+                recurrenceRow
             }
 
             // MARK: Location
@@ -113,6 +114,35 @@ struct EventPreviewView: View {
                 selection: Binding(get: { end }, set: { event.endDate = $0 }),
                 displayedComponents: [.date, .hourAndMinute]
             )
+        }
+    }
+
+    @ViewBuilder
+    private var recurrenceRow: some View {
+        if let freq = event.recurrenceFrequency {
+            LabeledContent("Repeats") {
+                HStack(spacing: 12) {
+                    Text(recurrenceLabel(for: freq))
+                        .foregroundStyle(.secondary)
+                    Button {
+                        event.recurrenceFrequency = nil
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(.tertiary)
+                    }
+                    .buttonStyle(.plain)
+                }
+            }
+        }
+    }
+
+    private func recurrenceLabel(for frequency: String) -> String {
+        switch frequency.lowercased() {
+        case "daily":   return "Every Day"
+        case "weekly":  return "Every Week"
+        case "monthly": return "Every Month"
+        case "yearly":  return "Every Year"
+        default:        return frequency.capitalized
         }
     }
 

@@ -29,6 +29,8 @@ struct ExtractedEvent: Codable, Identifiable {
     var locationLatitude: Double?
     var locationLongitude: Double?
     var notes: String?
+    /// "daily", "weekly", "monthly", or "yearly" if the event repeats; nil otherwise.
+    var recurrenceFrequency: String?
     /// The raw OCR text used to derive this event; kept for display and re-parsing.
     var rawOCRText: String
 }
