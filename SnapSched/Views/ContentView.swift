@@ -159,7 +159,9 @@ struct DocumentScannerView: UIViewControllerRepresentable {
             onImage(scan.imageOfPage(at: 0))
         }
 
-        func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) {}
+        func documentCameraViewControllerDidCancel(_ controller: VNDocumentCameraViewController) {
+            controller.dismiss(animated: true)
+        }
 
         func documentCameraViewController(
             _ controller: VNDocumentCameraViewController,
