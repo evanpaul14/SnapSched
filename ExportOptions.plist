@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Change method to "app-store" for App Store distribution or
+         "ad-hoc" for Ad Hoc distribution. -->
+    <key>method</key>
+    <string>development</string>
+
+    <key>teamID</key>
+    <string>$(DEVELOPMENT_TEAM)</string>
+
+    <key>signingStyle</key>
+    <string>manual</string>
+
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.snapsched.app</key>
+        <string>SnapSched App</string>
+        <key>com.snapsched.app.ShareExtension</key>
+        <string>SnapSched Extension</string>
+    </dict>
+
+    <key>stripSwiftSymbols</key>
+    <true/>
+
+    <key>compileBitcode</key>
+    <false/>
+</dict>
+</plist>
