@@ -33,6 +33,19 @@ schemes:
     archive:
       config: Release
 
+  SnapSchedSideload:
+    build:
+      targets:
+        SnapSched: [build, archive]
+    run:
+      config: Debug
+    profile:
+      config: Release
+    analyze:
+      config: Debug
+    archive:
+      config: Release
+
 targets:
 
   # ─────────────────────────────────────────
@@ -53,6 +66,7 @@ targets:
         CFBundleShortVersionString: "1.0"
         CFBundleVersion: "1"
         NSCalendarsFullAccessUsageDescription: SnapSchedule saves calendar events extracted from your images.
+        NSCameraUsageDescription: SnapSchedule uses the camera to scan flyers and posters for event details.
         NSPhotoLibraryUsageDescription: SnapSchedule reads photos to extract event details.
         CFBundleURLTypes:
           - CFBundleURLSchemes:
@@ -69,6 +83,8 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.snapsched.app
         CODE_SIGN_STYLE: Automatic
     dependencies:
+      - target: SnapSchedShareExtension
+        embed: true
       - sdk: Vision.framework
       - sdk: VisionKit.framework
       - sdk: EventKit.framework

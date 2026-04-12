@@ -33,6 +33,8 @@
 	<string>1</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>SnapSchedule saves calendar events extracted from your images.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>SnapSchedule uses the camera to scan flyers and posters for event details.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>SnapSchedule reads photos to extract event details.</string>
 	<key>UILaunchScreen</key>
