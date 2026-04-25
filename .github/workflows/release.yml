@@ -78,11 +78,15 @@ jobs:
             -archivePath "$RUNNER_TEMP/SnapSched.xcarchive" \
             CODE_SIGN_STYLE=Manual \
             DEVELOPMENT_TEAM="${{ secrets.DEVELOPMENT_TEAM }}" \
-            CODE_SIGN_IDENTITY="iPhone Distribution" \
+            CODE_SIGN_IDENTITY="Apple Development" \
             PROVISIONING_PROFILE_SPECIFIER="${{ secrets.APP_PROVISIONING_PROFILE_NAME }}" \
             MARKETING_VERSION="$VERSION" \
             CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
             | xcpretty
+
+      - name: Inject team ID into ExportOptions.plist
+        run: |
+          sed -i '' "s/\$(DEVELOPMENT_TEAM)/${{ secrets.DEVELOPMENT_TEAM }}/g" ExportOptions.plist
 
       - name: Export IPA
         run: |
