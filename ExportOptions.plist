@@ -2,8 +2,6 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <!-- Change method to "app-store" for App Store distribution or
-         "ad-hoc" for Ad Hoc distribution. -->
     <key>method</key>
     <string>development</string>
 
